@@ -2,21 +2,21 @@
 
 ## Local Development
 
-Supported source syntax requires Python 3.10 or newer.
+The verified local environment is Conda `cu12-dev`, currently using Python 3.12 with a CUDA-enabled PyTorch stack. Conda owns Python, CUDA, and PyTorch; uv owns the project dependency declaration and lock.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements-dev.txt
+conda activate cu12-dev
+uv lock --check
+uv pip install --python "$CONDA_PREFIX/bin/python" -r pyproject.toml --group dev
 python -m pytest -m "not integration" -v
 ```
 
-For a CPU-only Linux environment, install `torch` and `torchvision` from `https://download.pytorch.org/whl/cpu` before installing project requirements. CUDA deployments should install the PyTorch build matching the host driver and then set `inference.device` as accepted by Ultralytics.
+The explicit `--python` target installs only into `cu12-dev` and does not create `.venv`. Ordinary `uv sync` and `uv run` are not the documented workflow because they default to the project's virtual environment. The lock constrains PyTorch to the verified 2.9 line and torchvision to the 0.24 line.
 
 ## Inference
 
 ```bash
+conda activate cu12-dev
 python infer.py --source path/to/image.jpg
 python infer.py --source path/to/video.mp4
 ```

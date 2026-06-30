@@ -1,15 +1,27 @@
 # Architecture
 
-Purpose: Record the current system architecture, module boundaries, dependencies, and important design decisions.
+## Modules
 
-Status: Draft
+- `obb_tilt_detector.py` is the reusable core. It loads and validates YAML, loads the Ultralytics model, validates OBB task and labels, runs target-filtered inference, computes long-axis tilt, and returns stable detection records. Annotation is optional and does not mutate the source frame.
+- `infer.py` is the demonstration adapter. It identifies image or video files, invokes the core, and writes annotated media and JSON.
+- `config.yaml` owns the model path, target label, inference settings, tilt threshold, and output settings.
 
-## Current Facts
+## Data Flow
 
-- Unknown. Replace this line only with verified information from code, runtime output, project owners, or supplied references.
+```text
+config.yaml -> validated DetectorConfig -> validated OBB model
+media frame -> target-filtered OBB inference -> polygon long axis
+            -> 0..90 degree tilt -> threshold classification
+            -> TiltDetection -> annotation + JSON
+```
 
-## Maintenance Notes
+For video, frames are decoded, inferred, annotated, and written one at a time. Frame records are streamed into the JSON array so decoded frames and all detections are not retained in memory.
 
-- Update this document when code changes alter the facts it records.
-- Keep content concise and avoid duplicating details owned by another document.
-- Do not invent missing details. Mark unknown information as `Unknown` and explain what evidence is needed.
+## Model Invariants
+
+- Runtime `model.task` must equal `obb`.
+- The configured label must occur exactly once in normalized `model.names`.
+- Additional model labels are allowed and filtered out.
+- Every inference result must contain an OBB result container with consistent polygon, `xywhr`, confidence, and class arrays.
+
+Validation raises explicit exceptions; it does not use Python `assert`, which can be disabled with optimization mode.

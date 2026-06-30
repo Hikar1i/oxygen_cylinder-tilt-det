@@ -7,3 +7,9 @@ Thumbs.db
 .env.*
 !.env.example
 # <<< aiproj generated ignores
+
+# Python and generated inference artifacts
+.venv/
+__pycache__/
+.pytest_cache/
+outputs/

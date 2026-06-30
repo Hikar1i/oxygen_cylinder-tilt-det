@@ -1,0 +1,17 @@
+model:
+  path: models/oxygen_cylinder_det_260629_02_yolo11l_s960_e200/oxygen_cylinder_det_260629_02_yolo11l_s960_e200.pt
+  target_label: oxygen_cylinder
+
+inference:
+  confidence: 0.30
+  iou_threshold: 0.45
+  image_size: 960
+  device: null
+
+tilt:
+  threshold_degrees: 15.0
+
+output:
+  directory: outputs
+  video_codec: mp4v
+  draw_labels: true

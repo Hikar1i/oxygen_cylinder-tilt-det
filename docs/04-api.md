@@ -1,15 +1,38 @@
 # API
 
-Purpose: Record public and internal API contracts, request/response conventions, auth, and compatibility notes.
+## Core Python API
 
-Status: Draft
+```python
+detector = OBBTiltDetector.from_config("config.yaml")
+detections = detector.detect(frame_or_path)
+annotated = detector.annotate(frame, detections)
+```
 
-## Current Facts
+`detect()` returns `list[TiltDetection]`. Each record exposes:
 
-- Unknown. Replace this line only with verified information from code, runtime output, project owners, or supplied references.
+- `class_id`, `label`, and `confidence`;
+- four-point `polygon`;
+- `center`, `width`, and `height` from the OBB result;
+- `tilt_angle_degrees` in `[0, 90]`;
+- `is_tilted`.
 
-## Maintenance Notes
+`TiltDetection.to_dict()` returns JSON-compatible Python values. `annotate()` returns a copied image and does not modify its input.
 
-- Update this document when code changes alter the facts it records.
-- Keep content concise and avoid duplicating details owned by another document.
-- Do not invent missing details. Mark unknown information as `Unknown` and explain what evidence is needed.
+Configuration failures raise `ConfigurationError`. Invalid task, labels, or OBB results raise `ModelValidationError`.
+
+## CLI
+
+```text
+python infer.py --source PATH [--config PATH] [--output-dir PATH]
+```
+
+- `--source` is a required image or video file.
+- `--config` defaults to `config.yaml` beside `infer.py`.
+- `--output-dir` overrides `output.directory`.
+- Success exits with `0`; validated application errors exit with `2`.
+
+## JSON Output
+
+Both media types include `source_type`, absolute `source` and `output` paths, `target_label`, and `tilt_threshold_degrees`.
+
+Image JSON adds image dimensions and `detections`. Video JSON adds width, height, FPS, and `frames`; each frame contains a zero-based `frame_index`, `timestamp_ms`, and `detections`.

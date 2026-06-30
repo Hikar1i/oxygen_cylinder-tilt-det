@@ -1,15 +1,28 @@
 # Multi-Environment Startup
 
-Purpose: Record how to start the project in local, test, staging, and production-like environments.
+## Local Development
 
-Status: Draft
+Supported source syntax requires Python 3.10 or newer.
 
-## Current Facts
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements-dev.txt
+python -m pytest -m "not integration" -v
+```
 
-- Unknown. Replace this line only with verified information from code, runtime output, project owners, or supplied references.
+For a CPU-only Linux environment, install `torch` and `torchvision` from `https://download.pytorch.org/whl/cpu` before installing project requirements. CUDA deployments should install the PyTorch build matching the host driver and then set `inference.device` as accepted by Ultralytics.
 
-## Maintenance Notes
+## Inference
 
-- Update this document when code changes alter the facts it records.
-- Keep content concise and avoid duplicating details owned by another document.
-- Do not invent missing details. Mark unknown information as `Unknown` and explain what evidence is needed.
+```bash
+python infer.py --source path/to/image.jpg
+python infer.py --source path/to/video.mp4
+```
+
+The default configuration expects the supplied model at the relative path recorded in `config.yaml`. Relative model and output paths resolve from the selected configuration file, not the process working directory.
+
+## Staging and Production
+
+Unknown. No service wrapper, container, deployment target, or release process is currently defined.

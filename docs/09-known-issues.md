@@ -1,15 +1,8 @@
-# Known Issues and Fix History
+# Known Issues and Limitations
 
-Purpose: Record traps, incident notes, recurring failures, and verified solutions.
-
-Status: Draft
-
-## Current Facts
-
-- Unknown. Replace this line only with verified information from code, runtime output, project owners, or supplied references.
-
-## Maintenance Notes
-
-- Update this document when code changes alter the facts it records.
-- Keep content concise and avoid duplicating details owned by another document.
-- Do not invent missing details. Mark unknown information as `Unknown` and explain what evidence is needed.
+- Tilt is the OBB long-axis angle in the image plane. It is not a perspective-corrected physical-world angle.
+- The algorithm assumes the object's meaningful orientation follows its longest OBB edge. Approximately square targets have no stable long axis and are unsuitable.
+- Video frames are classified independently. There is no tracking, temporal smoothing, or debounce behavior, so detections near the threshold may change state between frames.
+- The default threshold of `15°` is an initial operational value, not a value calibrated against a labeled tilt dataset.
+- Video output depends on OpenCV support for the configured four-character codec. The default is `mp4v`; availability varies by OpenCV/FFmpeg build.
+- The first implementation supports Ultralytics `.pt` weights. The supplied ONNX export is not used by the inference core.

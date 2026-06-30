@@ -1,15 +1,26 @@
 # Testing Strategy
 
-Purpose: Record test levels, commands, coverage expectations, fixtures, and known testing limitations.
+## Unit and CLI Tests
 
-Status: Draft
+```bash
+python -m pytest -m "not integration" -v
+```
 
-## Current Facts
+These tests do not load the real model. They cover configuration validation, angle geometry, direction and vertex-order invariance, threshold boundaries, model/label invariants with fakes, multi-class filtering, annotation immutability, image/video dispatch, output files, frame timestamps, and error paths.
 
-- Unknown. Replace this line only with verified information from code, runtime output, project owners, or supplied references.
+## Model Integration Test
 
-## Maintenance Notes
+```bash
+python -m pytest -m integration -v
+```
 
-- Update this document when code changes alter the facts it records.
-- Keep content concise and avoid duplicating details owned by another document.
-- Do not invent missing details. Mark unknown information as `Unknown` and explain what evidence is needed.
+This test loads the `.pt` file referenced by `config.yaml` and verifies task `obb`, target class ID `0`, and label `oxygen_cylinder`. It skips only when the configured weight file is absent.
+
+## Full Verification
+
+```bash
+python -m pytest -v
+python -m compileall -q obb_tilt_detector.py infer.py tests
+```
+
+No labeled evaluation dataset is present in this repository, so accuracy, recall, and operational tilt-threshold calibration are not measured by the automated suite.

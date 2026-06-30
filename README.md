@@ -4,13 +4,7 @@
 
 ## 环境准备
 
-项目使用 Conda 环境 `cu12-dev` 提供 Python、CUDA 和 PyTorch，使用 uv 管理项目依赖声明与锁文件：
-
-```bash
-conda activate cu12-dev
-uv lock --check
-uv pip install --python "$CONDA_PREFIX/bin/python" -r pyproject.toml --group dev
-```
+项目使用 uv 管理项目依赖声明与锁文件：
 
 `pyproject.toml` 声明依赖，`uv.lock` 保存解析结果。安装命令显式指定 Conda 解释器，因此不会创建第二个 `.venv`。不要在本项目中使用普通 `uv sync` 或 `uv run`，它们默认选择或创建项目 `.venv`。
 

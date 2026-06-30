@@ -9,7 +9,7 @@ inference:
   device: null
 
 tilt:
-  threshold_degrees: 15.0
+  threshold_degrees: 5.0
 
 output:
   directory: outputs

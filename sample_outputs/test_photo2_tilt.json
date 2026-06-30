@@ -1,0 +1,106 @@
+{
+  "source_type": "image",
+  "source": "/home/ieds/codespace/oxygen_cylinder-tilt-det/samples/test_photo2.jpg",
+  "output": "/home/ieds/codespace/oxygen_cylinder-tilt-det/outputs/test_photo2_tilt.jpg",
+  "target_label": "oxygen_cylinder",
+  "tilt_threshold_degrees": 5.0,
+  "image": {
+    "width": 720,
+    "height": 1280
+  },
+  "detections": [
+    {
+      "class_id": 0,
+      "label": "oxygen_cylinder",
+      "confidence": 0.94375079870224,
+      "polygon": [
+        [
+          440.95855712890625,
+          758.9052124023438
+        ],
+        [
+          504.8912353515625,
+          751.4053344726562
+        ],
+        [
+          461.60577392578125,
+          382.4159851074219
+        ],
+        [
+          397.673095703125,
+          389.9158020019531
+        ]
+      ],
+      "center": [
+        451.28216552734375,
+        570.6605834960938
+      ],
+      "width": 371.51953125,
+      "height": 64.37109375,
+      "tilt_angle_degrees": 6.690682539406528,
+      "is_tilted": true
+    },
+    {
+      "class_id": 0,
+      "label": "oxygen_cylinder",
+      "confidence": 0.9188122749328613,
+      "polygon": [
+        [
+          376.7498474121094,
+          1091.7012939453125
+        ],
+        [
+          492.5835876464844,
+          1049.0965576171875
+        ],
+        [
+          255.82669067382812,
+          405.4021911621094
+        ],
+        [
+          139.99295043945312,
+          448.0069274902344
+        ]
+      ],
+      "center": [
+        316.28826904296875,
+        748.5517578125
+      ],
+      "width": 685.8544311523438,
+      "height": 123.42051696777344,
+      "tilt_angle_degrees": 20.194001082825203,
+      "is_tilted": true
+    },
+    {
+      "class_id": 0,
+      "label": "oxygen_cylinder",
+      "confidence": 0.9186717867851257,
+      "polygon": [
+        [
+          442.4781188964844,
+          653.9540405273438
+        ],
+        [
+          501.6844177246094,
+          679.3173217773438
+        ],
+        [
+          623.7328491210938,
+          394.41558837890625
+        ],
+        [
+          564.5265502929688,
+          369.05230712890625
+        ]
+      ],
+      "center": [
+        533.10546875,
+        524.184814453125
+      ],
+      "width": 309.9432678222656,
+      "height": 64.41027069091797,
+      "tilt_angle_degrees": 23.18970215489837,
+      "is_tilted": true
+    }
+  ]
+}
